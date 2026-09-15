@@ -1348,6 +1348,30 @@ export default function initTaller() {
       }
       return [poly(pts, true)];
     },
+    // like a starfish: same points as a star but the arms curve
+    estrellamar: function (p) {
+      var P = p.points || 5,
+        inner = R * (p.inner || 0.46),
+        pts = [],
+        base = -Math.PI / 2;
+      for (var i = 0; i < P * 2; i++) {
+        var a = base + (i / (P * 2)) * TAU,
+          rr = i % 2 === 0 ? R + 3 : inner;
+        pts.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr]);
+      }
+      return [smoothClosed(pts)];
+    },
+    // an organic blob / mancha: a wobbly closed loop
+    blob: function (p) {
+      var N = p.lobes || 7,
+        pts = [];
+      for (var i = 0; i < N; i++) {
+        var a = (i / N) * TAU + rnd(-0.12, 0.12),
+          rr = R * rnd(0.66, 1.16);
+        pts.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr]);
+      }
+      return [smoothClosed(pts)];
+    },
     gota: function (p) {
       var w = 17 * (p.fat || 1),
         lean = p.lean || 0;
@@ -1512,6 +1536,10 @@ export default function initTaller() {
         return {};
       case 'estrella':
         return { points: 5, inner: 0.42 };
+      case 'estrellamar':
+        return { points: ri(5, 6), inner: 0.46 };
+      case 'blob':
+        return { lobes: ri(6, 9) };
       case 'gota':
         return { fat: 1, lean: 0 };
       case 'onda':
@@ -1539,6 +1567,8 @@ export default function initTaller() {
     },
     triangulo: { art: 'este', sg: 'triángulo', pl: 'triángulos' },
     estrella: { art: 'esta', sg: 'estrella', pl: 'estrellas' },
+    estrellamar: { art: 'esta', sg: 'estrella de mar', pl: 'estrellas de mar' },
+    blob: { art: 'esta', sg: 'mancha', pl: 'manchas' },
     gota: { art: 'esta', sg: 'gota', pl: 'gotas' },
     onda: { art: 'esta', sg: 'onda', pl: 'ondas' },
     espiral: { art: 'esta', sg: 'espiral', pl: 'espirales' },
@@ -1554,6 +1584,8 @@ export default function initTaller() {
     'redondeada',
     'triangulo',
     'estrella',
+    'estrellamar',
+    'blob',
     'gota',
     'onda',
     'espiral',
@@ -1561,6 +1593,18 @@ export default function initTaller() {
     'bucles',
     'linea',
   ];
+
+  // Which families are closed loops (can be filled or hold shapes inside).
+  // "redondeada" renders as "circulo", so it's covered by circulo.
+  var CLOSED = {
+    cuadrado: 1,
+    circulo: 1,
+    triangulo: 1,
+    estrella: 1,
+    estrellamar: 1,
+    blob: 1,
+    gota: 1,
+  };
 
   // family-specific "style" modifiers mutate the shape params (fp)
   var STYLE = {
@@ -1759,11 +1803,130 @@ export default function initTaller() {
         },
       },
     ],
+    estrellamar: [
+      {
+        l: 'con más brazos',
+        f: function (t, fp) {
+          fp.points += 1;
+        },
+      },
+      {
+        l: 'con menos brazos',
+        f: function (t, fp) {
+          fp.points = Math.max(4, fp.points - 1);
+        },
+      },
+      {
+        l: 'de brazos largos',
+        f: function (t, fp) {
+          fp.inner *= 0.7;
+        },
+      },
+    ],
+    blob: [
+      {
+        l: 'más lobulada',
+        f: function (t, fp) {
+          fp.lobes += 2;
+        },
+      },
+      {
+        l: 'más redonda',
+        f: function (t, fp) {
+          fp.lobes = Math.max(5, fp.lobes - 1);
+        },
+      },
+    ],
     circulo: [],
   };
 
+  // --- small decorations that give a form character ------------------
+
+  // A little circle as an SVG path (two half-arcs).
+  function smallCircle(cx, cy, rr) {
+    return (
+      'M ' +
+      nn(cx - rr) +
+      ' ' +
+      nn(cy) +
+      ' a ' +
+      nn(rr) +
+      ' ' +
+      nn(rr) +
+      ' 0 1 0 ' +
+      nn(rr * 2) +
+      ' 0' +
+      ' a ' +
+      nn(rr) +
+      ' ' +
+      nn(rr) +
+      ' 0 1 0 ' +
+      nn(-rr * 2) +
+      ' 0 Z'
+    );
+  }
+  // A tiny organic blob.
+  function smallBlob(cx, cy, rr) {
+    var N = ri(5, 7),
+      pts = [];
+    for (var i = 0; i < N; i++) {
+      var a = (i / N) * TAU,
+        r2 = rr * rnd(0.7, 1.2);
+      pts.push([cx + Math.cos(a) * r2, cy + Math.sin(a) * r2]);
+    }
+    return smoothClosed(pts);
+  }
+  // A handful of little shapes scattered inside the main form.
+  function innerCluster() {
+    var out = [],
+      n = ri(2, 4);
+    for (var i = 0; i < n; i++) {
+      var a = rnd(0, TAU),
+        dist = rnd(0, R * 0.52),
+        x = CX + Math.cos(a) * dist,
+        y = CY + Math.sin(a) * dist,
+        rr = rnd(3.2, 6.5),
+        d = Math.random() < 0.5 ? smallCircle(x, y, rr) : smallBlob(x, y, rr);
+      out.push({ d: d, fill: Math.random() < 0.5 });
+    }
+    return out;
+  }
+  // Short trailing strokes beside the form, to suggest movement/direction.
+  function motionDeco() {
+    var out = [],
+      n = ri(2, 3),
+      side = Math.random() < 0.5 ? -1 : 1, // trailing left or right
+      slope = rnd(-8, 8), // ascending / descending tilt
+      gap = 8,
+      x1 = CX + side * (R + 3), // near edge of the form
+      x0 = x1 + side * rnd(9, 14), // reaches outward
+      y = CY - ((n - 1) * gap) / 2;
+    for (var i = 0; i < n; i++) {
+      var yy = y + i * gap;
+      out.push({
+        motion: true,
+        d:
+          'M ' +
+          nn(x0) +
+          ' ' +
+          nn(yy - slope) +
+          ' Q ' +
+          nn((x0 + x1) / 2) +
+          ' ' +
+          nn(yy - slope / 2) +
+          ' ' +
+          nn(x1) +
+          ' ' +
+          nn(yy),
+      });
+    }
+    return out;
+  }
+
   // Build one creative, randomly-varied instance of a shape.
-  // No difficulty scaling — each is just a fresh, playful form.
+  // No difficulty scaling — each is just a fresh, playful form, and a
+  // form can be a plain outline, a filled mancha, hold little shapes
+  // inside, or carry motion marks.
   function makeForm(baseId) {
     var fp = baseParams(baseId);
     var renderId = fp.id || baseId; // "redondeada" renders as circulo
@@ -1792,10 +1955,28 @@ export default function initTaller() {
     var small = t.s * Math.min(t.sx, t.sy);
     if (small < 0.62) t.s *= 0.62 / small;
 
-    var paths = RENDER[renderId](fp);
+    var layers = RENDER[renderId](fp).map(function (d) {
+      return { d: d };
+    });
+    var closed = !!CLOSED[renderId];
+
+    // sometimes the whole form is a solid mancha
+    if (closed && Math.random() < 0.42) {
+      layers.forEach(function (L) {
+        L.fill = true;
+      });
+    }
+    // sometimes it holds a few little shapes inside
+    if (closed && Math.random() < 0.3) {
+      layers = layers.concat(innerCluster());
+    }
+    // sometimes it carries trailing marks that give it movement
+    var deco = Math.random() < 0.26 ? motionDeco() : [];
+
     var rotDeg = (t.rot * 180) / Math.PI;
     return {
-      paths: paths,
+      layers: layers,
+      deco: deco,
       transform:
         'translate(50 50) rotate(' +
         nn(rotDeg) +
@@ -1807,17 +1988,28 @@ export default function initTaller() {
     };
   }
 
+  function layerPath(L) {
+    if (L.motion)
+      return '<path d="' + L.d + '" class="motion" style="stroke-width:1.7"/>';
+    return '<path d="' + L.d + '"' + (L.fill ? ' class="fill"' : '') + '/>';
+  }
   function shapeSVG(v) {
-    return (
-      '<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><g transform="' +
+    // motion marks sit behind the form; the form (and its inner shapes) on top
+    var deco =
+      v.deco && v.deco.length
+        ? '<g>' + v.deco.map(layerPath).join('') + '</g>'
+        : '';
+    var shape =
+      '<g transform="' +
       v.transform +
       '">' +
-      v.paths
-        .map(function (d) {
-          return '<path d="' + d + '"/>';
-        })
-        .join('') +
-      '</g></svg>'
+      v.layers.map(layerPath).join('') +
+      '</g>';
+    return (
+      '<svg class="shape" viewBox="0 0 100 100" aria-hidden="true">' +
+      deco +
+      shape +
+      '</svg>'
     );
   }
 

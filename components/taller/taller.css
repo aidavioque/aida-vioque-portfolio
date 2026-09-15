@@ -811,6 +811,15 @@ button {
 .recap .shape path {
   stroke-width: 4.4;
 }
+/* filled forms (manchas) and inner shapes */
+.shape path.fill {
+  fill: rgba(143, 208, 255, 0.16);
+  stroke: var(--line);
+}
+/* trailing motion marks: thinner and dimmer than the form */
+.shape path.motion {
+  stroke: var(--ink-dim);
+}
 
 .actions {
   display: flex;
