@@ -1,6 +1,6 @@
 export { metadata } from './metadata';
-import DrawingLab from '#/components/drawing-lab/DrawingLab';
+import TallerApp from '#/components/taller/TallerApp';
 
 export default function TallerPage() {
-  return <DrawingLab />;
+  return <TallerApp />;
 }
