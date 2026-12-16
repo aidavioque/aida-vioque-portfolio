@@ -13,9 +13,12 @@ function About() {
           title="A few words about me"
           text={
             <>
-              Hello, my name is Aida, I am a digital product designer with a
-              broad professional background.
-              <br /> I am <span className="font-bold">curious</span>.
+              Hi, I’m Aida Aranguren, a product designer who starts{' '}
+              <span className="font-bold">upstream</span> — with the problem and
+              the research, before the screens.
+              <br /> I came into design from the social sciences, so I design how
+              a system <span className="font-bold">behaves</span>, not just how
+              it looks.
             </>
           }
         />
@@ -39,64 +42,66 @@ function About() {
         <div className="space-y-8 lg:space-y-[600px] pt-2 lg:pt-[90px]">
           <Block
             TitleTag="h2"
-            title="I am wide range"
+            title="From complexity to clarity"
             textClassName="flex-col lg:flex-row lg:min-w-full justify-between"
             titleClassName="text-3xl lg:text-4xl lg:min-w-[400px]"
             text1ClassName="text-lg lg:max-w-[550px]"
             animate
             text={
               <p>
-                I firmly believe that having a wide range of knowledge and
-                experience can lead to innovation and professional success.
+                I make complex and AI-driven products understandable and
+                trustworthy. Tangled systems, unclear data, an AI that isn’t
+                always right — I turn those into something people can actually
+                use.
               </p>
             }
           />
           <Block
             TitleTag="h2"
-            title="Product trio + data"
+            title="Designing how AI behaves"
             textClassName="flex-col lg:flex-row lg:min-w-full justify-between"
             titleClassName="text-3xl lg:text-4xl g:min-w-[400px]"
             text1ClassName="text-lg lg:max-w-[550px]"
             animate
             text={
               <p>
-                I am most effective when part of a dynamic team that values good
-                communication and support.
+                My background in psychology and behaviour is the method, not the
+                decoration. I use it to design how an AI explains itself, shows
+                its uncertainty, and knows when to hand over to a person.
               </p>
             }
           />
           <Block
             TitleTag="h2"
-            title="Human after all"
+            title="Accessible by default"
             textClassName="flex-col lg:flex-row lg:min-w-full justify-between"
             titleClassName="text-3xl lg:text-4xl lg:min-w-[400px]"
             text1ClassName="text-lg lg:max-w-[550px]"
             animate
             text={
               <>
-                I am heavily{' '}
-                <span className="font-bold">
-                  influenced by psychology in everything
-                </span>{' '}
-                I do, see, and read. I spend a lot of my free time trying to
-                understand human behavior.
+                I design{' '}
+                <span className="font-bold">accessible from the start</span> —
+                WCAG 2.2 and the European Accessibility Act — because a product
+                that leaves people out isn’t finished. In Europe right now,
+                that’s not optional.
               </>
             }
           />
           <Block
             TitleTag="h2"
-            title="What inspires me?"
+            title="What I’m looking for"
             textClassName="flex-col lg:flex-row lg:min-w-full justify-between"
             titleClassName="text-3xl lg:text-4xl lg:min-w-[400px]"
             text1ClassName="text-lg lg:max-w-[550px]"
             animate
             text={
               <p>
-                I am drawn to the colors, shapes, and textures found in nature,
-                which often inspire my work. To me,{' '}
-                <span className="font-bold">understanding nature is </span>{' '}
-                crucial for{' '}
-                <span className="font-bold">understanding design.</span>
+                A <span className="font-bold">mid-level</span> role in a mature
+                product team — <span className="font-bold">remote</span>, Spain
+                or Europe — that explores, ships, and leaves room to grow and
+                bring ideas. I work fluently in English. Off-screen, I think
+                nature is the best design teacher.
               </p>
             }
           />

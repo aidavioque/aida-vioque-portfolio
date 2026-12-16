@@ -119,7 +119,7 @@ export default function Home() {
           <div className="container flex w-full flex-col items-center justify-center py-10 px-6 sm:px-16 lg:px-[94px] h-[600px] lg:h-screen">
             <div className="z-10 flex w-full max-w-[1360px] flex-col items-start">
               <div className="mb-1 font-serif text-[20px] font-medium text-syneBlue animate-bounce duration-1000 ease-in-out">
-                Hi, I’m Aida
+                Hi, I’m Aida Aranguren
               </div>
               <h1 className="mb-10 font-serif text-[38px] lg:text-[84px] font-semibold leading-[44px] lg:leading-[76px] text-gray-900 transform inview:animate-in duration-1000 ease-in-out slide-in-from-top-24 fade-in">
                 <AnimateInView className="animate-in slide-in-from-top-24 duration-1000 ease-in-out fade-in">
@@ -127,10 +127,9 @@ export default function Home() {
                 </AnimateInView>
               </h1>
               <div className="max-w-[900px]">
-                <p className="mb-2 font-serif text-[32px] font-semibold leading-[41.6px] text-gray-800 inview:animate-in duration-1000 ease-in-out fade-in">
-                  I care about{' '}
+                <p className="mb-3 font-serif text-[26px] lg:text-[32px] font-semibold leading-[34px] lg:leading-[41.6px] text-gray-800 inview:animate-in duration-1000 ease-in-out fade-in">
+                  I help product teams ship AI products people{' '}
                   <span className="text-syneBlue">
-                    {' '}
                     <HoverImages
                       className="inline"
                       images={[
@@ -139,29 +138,28 @@ export default function Home() {
                         'images/acc3.svg',
                       ]}
                     >
-                      impact
+                      trust
                     </HoverImages>
-                    ,{' '}
+                  </span>
+                  <span className="text-gray-800"> — and that </span>
+                  <span className="text-syneBlue">
                     <HoverImages
                       spreadAngle={40}
                       className="inline"
                       images={['images/acc4.svg', 'images/acc5.svg']}
                     >
-                      inclusivity
+                      everyone
                     </HoverImages>
-                    <span className="text-gray-800">, and </span>
-                    sustainability
-                    {/* <HoverImages
-                      spreadAngle={40}
-                      className="inline"
-                      images={['images/acc4.svg', 'images/acc5.svg']}
-                    >
-                    </HoverImages> */}
                   </span>
+                  <span className="text-gray-800"> can use.</span>
                 </p>
                 <p className="font-inter text-[20px] leading-[28px] text-gray-600">
-                  My secret spice is my background in social sciences and data
-                  informed mindset
+                  I turn complex, AI-driven products into clear, accessible
+                  experiences — WCAG &amp; EAA — built on a research and
+                  social-science method.
+                </p>
+                <p className="mt-3 font-inter text-[16px] leading-[24px] text-gray-500">
+                  Mid-level · remote · Spain &amp; Europe · fluent in English
                 </p>
               </div>
             </div>
