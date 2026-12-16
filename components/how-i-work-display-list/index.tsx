@@ -23,14 +23,14 @@ export default function HowIWorkDisplayList({
           ((item: HowIWorkItem) => (
             <div className="flex flex-col">
               <div className="mb-0">
-                <span className="font-serif text-[16px] font-semibold uppercase text-[#718096]">
+                <span className="font-serif text-[16px] font-semibold uppercase text-gray-600">
                   {item.number}
                 </span>
-                <h3 className="mt-0 font-serif text-[24px] font-semibold text-[#171923]">
+                <h3 className="mt-0 font-serif text-[24px] font-semibold text-gray-900">
                   {item.title}
                 </h3>
               </div>
-              <p className="mt-2 font-inter text-[16px] text-[#2D3748]">
+              <p className="mt-2 font-inter text-[16px] text-gray-700">
                 {item.description}
               </p>
             </div>

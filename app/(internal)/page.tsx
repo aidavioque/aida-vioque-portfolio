@@ -52,6 +52,24 @@ export default function Home() {
 
   const projectCards = [
     {
+      pretitle: 'Qualla',
+      title: 'The backoffice schools actually adopt',
+      description:
+        'Onboarding a school went from entering 1,200 pupils by hand to a CSV import — turning a backoffice redesign into an adoption lever.',
+      image: '/images/projects/qualla/inicio-dashboard.png',
+      textPosition: 'left',
+      link: '/projects/qualla',
+    },
+    {
+      pretitle: 'Biomo',
+      title: 'Biomonitoring anyone can do, offline in the jungle',
+      description:
+        'An offline-first app that lets anyone — from a 7-year-old to a scientist — capture rigorous biodiversity data with no signal.',
+      image: '/images/projects/biomo/biomo-hero.png',
+      textPosition: 'left',
+      link: '/projects/biomo',
+    },
+    {
       pretitle: 'Neety',
       title: ' Redesign AI sales tool to make it feel human',
       // tags: ['data informed', 'design system', 'product design'],
@@ -90,16 +108,6 @@ export default function Home() {
       link: '/#',
       buttonText: 'Coming soon',
       image: '/images/home-3.png',
-      textPosition: 'left',
-    },
-    {
-      pretitle: 'Index',
-      title: 'Poor UX research insights undermine designers',
-      // tags: ['product design', 'design system'],
-      description:
-        'How we overcame challenges and adjusted efforts to successfully complete the project despite initial research flaws.',
-      link: '/projects/index',
-      image: '/images/macbook.png',
       textPosition: 'left',
     },
   ];
@@ -180,7 +188,7 @@ export default function Home() {
         {/* How I Work Section */}
         <section className="w-full bg-white px-6 py-20 sm:px-16 lg:px-[94px]">
           <div className="mx-auto max-w-[1360px] mb-6">
-            <h2 className="mb-[96px] text-left font-serif text-[64px] font-semibold leading-[58px] text-[#1A202C]">
+            <h2 className="mb-[96px] text-left font-serif text-[64px] font-semibold leading-[58px] text-gray-900">
               How I work
             </h2>
             <HowIWorkDisplayList howIWorkItems={howIWorkItems} />
