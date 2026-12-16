@@ -671,6 +671,58 @@ function Biomo() {
             imageClassName="w-[260px] shrink-0 rounded-[28px] border border-gray-200 shadow-main"
           />
 
+          {/* Trustworthy AI — designing for a young, uncertain model */}
+          <section className="container flex flex-col gap-12">
+            <div className="flex flex-col gap-4">
+              <div className="font-serif font-semibold uppercase leading-tight text-gray-500">
+                The solution · A young AI, handled honestly
+              </div>
+              <h3 className="font-serif text-4xl font-semibold text-gray-900">
+                MAWI suggests. A person decides. The design never blurs which is
+                which.
+              </h3>
+              <p className="max-w-[860px] font-sans text-xl leading-7 text-gray-700">
+                MAWI, the species-recognition model, was new. Around a hundred
+                validated reports to learn from, kept cautious on purpose. In the
+                interviews two things were true at once: people’s expectations of
+                it were running well ahead of what it could do, and most field
+                users did not even know it was there. So I treated the AI as a
+                design material with limits, not a feature to show off. The job
+                was to make a model that is often unsure feel trustworthy anyway,
+                by being honest about what it knows.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
+              <Beat
+                tag="A suggestion, not a verdict"
+                title="The AI proposes a species, the biomonitor confirms it"
+                text="MAWI offers candidates the person accepts or overrides. The name that gets saved is the one a human chose, so the AI can be wrong without putting bad data into the science."
+              />
+              <Beat
+                tag="Its uncertainty is visible"
+                title="When the model isn’t sure, the screen says so"
+                text="Low confidence never hides behind a confident label. The interface shows it plainly and keeps the manual path one tap away, instead of guessing and hoping."
+              />
+              <Beat
+                tag="A human validates before it counts"
+                title="Expert review is a designed second step, not a field burden"
+                text="One of AWAQ’s own engineers was blunt: not all the data is good enough for a report. So validation lives in a later, supervised step, off the shoulders of the person capturing in the field."
+              />
+              <Beat
+                tag="It never blocks the capture"
+                title="No signal and no confident guess both fall back to manual"
+                text="Capture has to work with a weak model and no connection. The AI is help when it’s available, never a gate. A record is never held hostage to the model being sure."
+              />
+            </div>
+            <p className="max-w-[860px] font-sans text-lg leading-7 text-gray-600">
+              This is the part of the work closest to where product design is
+              going. Not styling an AI, but designing how it admits what it
+              doesn’t know and hands the decision back to a person. It’s also
+              principle 05 made real: be honest about the AI, suggestions never
+              certainties.
+            </p>
+          </section>
+
           {/* Craft decisions — from research + testing */}
           <section className="container flex flex-col gap-10">
             <div className="flex flex-col gap-4">

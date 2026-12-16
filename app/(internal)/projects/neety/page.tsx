@@ -85,6 +85,23 @@ const TriBlock = ({
     </div>
   );
 };
+
+/* A proxy metric — what I'd track in production and what it would prove */
+const Metric = ({
+  what,
+  proves,
+}: {
+  what: React.ReactNode;
+  proves: React.ReactNode;
+}) => (
+  <div className="flex flex-col gap-2 border-t border-gray-200 pt-4">
+    <span className="font-serif text-lg font-semibold text-gray-900">
+      {what}
+    </span>
+    <span className="font-sans text-base leading-7 text-gray-600">{proves}</span>
+  </div>
+);
+
 function Neety() {
   return (
     <>
@@ -275,6 +292,12 @@ function Neety() {
             </div>
           }
         />
+        <p className="container mx-auto mt-8 max-w-[760px] text-center font-sans text-sm leading-6 text-gray-500">
+          These come from moderated usability testing on the redesigned
+          prototype, not from production yet. They tell us the direction is
+          right. What proves the strategy worked is what we’d track once it ships
+          — below.
+        </p>
       </div>
       <Block
         TitleTag="h3"
@@ -459,6 +482,51 @@ function Neety() {
           <CarouselNext className="p-0" />
         </Carousel>
       </div>
+      {/* METRICS — what I'd measure in production */}
+      <section className="container flex flex-col gap-10 py-4 lg:py-[100px]">
+        <div className="flex flex-col gap-4">
+          <div className="font-serif font-semibold uppercase leading-tight text-gray-500">
+            Measuring it
+          </div>
+          <h3 className="font-serif text-4xl font-semibold text-gray-900">
+            If there are no metrics, there’s no strategy
+          </h3>
+          <p className="max-w-[820px] font-sans text-xl leading-7 text-gray-700">
+            The redesign was built around one bet: people trust a tool they can
+            see working, and they convert when the effort turns into real
+            conversations. So the numbers I’d hold it to aren’t about screens —
+            they’re the ones a sales team already cares about. Here’s the
+            measurement plan I’d set up with the team.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-0 md:grid-cols-2">
+          <Metric
+            what="Time to first campaign launched"
+            proves="The guided flow exists so a new user gets live fast. If activation is slow, the onboarding bet didn’t pay off."
+          />
+          <Metric
+            what="Reply rate per campaign"
+            proves="The whole tool is judged on conversations started. This is the business outcome the clearer prompts and copy are meant to move."
+          />
+          <Metric
+            what="Dashboard engagement before acting"
+            proves="Do users check the metrics we added before trusting a result? It tells us the visibility work is doing its job, not just sitting there."
+          />
+          <Metric
+            what="Error-recovery rate"
+            proves="Share of failed or queued messages a user resolves instead of abandoning. The system-feedback work only counts if people act on it."
+          />
+          <Metric
+            what="Support tickets about ‘what is it doing?’"
+            proves="A direct read on whether the clarity and terminology changes landed. Fewer confused tickets is the cheapest signal we have."
+          />
+          <Metric
+            what="Week-4 retention"
+            proves="Trust compounds. If the redesign made the tool legible, people come back — the real test of a B2B SaaS bet beyond the first week."
+          />
+        </div>
+      </section>
+
       <Block
         TitleTag="h3"
         category="Key learning"
