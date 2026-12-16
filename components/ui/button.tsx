@@ -5,18 +5,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '#/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background',
+  'inline-flex items-center justify-center rounded-md text-sm font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background motion-reduce:transition-none motion-reduce:hover:transform-none',
   {
     variants: {
       variant: {
         primary:
-          'bg-primary text-white font-semibold uppercase leading-tight cursor-pointer hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-colors duration-500',
+          'bg-primary text-white font-semibold uppercase leading-tight cursor-pointer hover:bg-[#0a5f65] hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 focus-visible:ring-[#0E7C83]',
         default:
           'cursor-pointer rounded-3xl bg-primaryButton text-sm font-medium text-white hover:brightness-125 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:brightness-75 dark:focus:ring-blue-800',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         outline:
-          'border border-gray-900 hover:bg-accent hover:text-accent-foreground font-serif uppercase font-semibold leading-tight hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-colors duration-500',
+          'border border-gray-900 font-serif uppercase font-semibold leading-tight hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-black dark:border-tealBright dark:hover:bg-tealBright dark:hover:text-ink',
         secondary:
           'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',

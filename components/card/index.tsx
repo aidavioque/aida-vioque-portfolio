@@ -94,7 +94,7 @@ const Card = ({
       href={disabled ? '#' : link || '/#'} // If disabled, link to '#' to prevent navigation but keep it focusable for screen readers if needed.
       className={cn(
         // Figma: bg white, padding 24px, rounded 16px, no border
-        'flex h-auto w-full flex-col items-stretch justify-between gap-8 rounded-[16px] bg-white p-6 shadow-sm lg:h-[520px] lg:flex-row hover:scale-105 transition-all duration-500 group',
+        'project-card group flex h-auto w-full flex-col items-stretch justify-between gap-6 rounded-[16px] bg-white p-6 shadow-sm lg:h-[430px] lg:flex-row lg:gap-10 lg:p-8',
         // Removed conditional flex-col-reverse as text is always left
         disabled ? 'pointer-events-none cursor-default opacity-50' : '', // Add opacity for disabled state
       )}
@@ -109,20 +109,20 @@ const Card = ({
       {/* Image container */}
       <div
         className={cn(
-          'h-full w-full flex-shrink-0 overflow-hidden rounded-[16px] lg:w-[411px]', // Fixed dimensions from Figma
-          imageBgColor, // Kept for potential future use, though placeholder is an image
+          'h-[220px] w-full flex-shrink-0 overflow-hidden rounded-[16px] bg-gray-50 sm:h-[280px] lg:h-full lg:w-[500px]',
+          imageBgColor,
         )}
       >
         <img
           src={image}
           className={cn(
-            'h-full w-full object-cover', // Ensure image covers the container
+            'h-full w-full object-cover object-top', // top-anchored so app headers stay visible
           )}
           alt={title || 'Project image'} // Added alt text
         />
       </div>
       {/* Text container taking roughly half width on larger screens */}
-      <div className="flex w-full flex-col justify-between lg:w-[calc(100%-252px-32px)]">
+      <div className="flex w-full flex-col justify-between lg:w-[calc(100%-500px-40px)]">
         {' '}
         {/* 252px image, 32px gap */}
         {textContent}

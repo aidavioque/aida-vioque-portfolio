@@ -52,10 +52,6 @@ module.exports = {
       ring: 'hsl(var(--ring))',
       background: 'hsl(var(--background))',
       foreground: 'hsl(var(--foreground))',
-      primary: {
-        DEFAULT: 'hsl(var(--primary))',
-        foreground: 'hsl(var(--primary-foreground))',
-      },
       secondary: {
         DEFAULT: 'hsl(var(--secondary))',
         foreground: 'hsl(var(--secondary-foreground))',
@@ -80,7 +76,6 @@ module.exports = {
         DEFAULT: 'hsl(var(--card))',
         foreground: 'hsl(var(--card-foreground))',
       },
-      primary: '#020C14', // This overrides tailwind's primary if it exists
       soft: '#062134',
       primaryButton: '#0B4168',
       background: '#fff', // This overrides tailwind's background if it exists
@@ -101,13 +96,20 @@ module.exports = {
       },
       cream: '#f8eee3',
       infoBg: '#3B4660',
-      primary: '#2a8288',
+      // ---- Brand palette (unified design system) ----
+      primary: '#0E7C83', // brand teal (accessible: white text passes AA)
+      teal: '#15A5AE', // bright decorative teal
+      tealDeep: '#0E7C83', // accessible teal for text/actions
+      tealBright: '#4FC7CE', // teal for dark backgrounds
+      ink: '#052123', // brand near-black (teal bias)
+      aqua: '#6DDBF4', // highlight / tags
+      cream2: '#f8eee3',
       index: '#4EC2C0',
-      // New colors from Figma design
-      syneBlue: '#15A5AE', // Used for hero antetitle, nav button
-      brandBlack: '#052123', // Dark text color for logo, nav links
-      tagAquaBg: '#6DDBF4', // Background for project card tags
-      tagAquaText: '#063844', // Text and border for project card tags
+      // Legacy aliases kept for existing markup
+      syneBlue: '#15A5AE',
+      brandBlack: '#052123',
+      tagAquaBg: '#6DDBF4',
+      tagAquaText: '#063844',
     },
     extend: {
       fontFamily: {

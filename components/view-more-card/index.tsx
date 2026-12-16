@@ -19,10 +19,10 @@ const ViewMoreCard = ({
   return (
     <Link
       href={link || '/#'}
-      className="hover:scale-105 transition-all duration-500 ease-in-out"
+      className="group block transition-transform duration-500 ease-out hover:-translate-y-1.5 motion-reduce:hover:transform-none"
     >
       <div className="flex h-full max-w-[512px] justify-center gap-[19px]">
-        <div className="flex items-start justify-between gap-2 rounded-[14.70px] border border-[#2a8288] bg-white p-7 lg:min-h-[904px]">
+        <div className="flex items-start justify-between gap-2 rounded-[14.70px] border border-tealDeep/40 bg-white p-7 transition-shadow duration-500 group-hover:shadow-main lg:min-h-[904px]">
           <div className="inline-flex shrink grow basis-0 flex-col items-start justify-start gap-[58px]">
             <Image src={image} width={448} height={390} alt="" />
             <div className="flex min-h-[400px] flex-col justify-between gap-10 px-4">

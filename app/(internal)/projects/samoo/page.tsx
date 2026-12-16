@@ -659,11 +659,11 @@ function Samoo() {
                 text="How to effectively communicate product improvements to customers and attract new users."
               />
               <ViewMoreCard
-                link="/projects/index"
-                image="/images/projects/interested-3.png"
+                link="/projects/qualla"
+                image="/images/projects/qualla/inicio-dashboard.png"
                 category="product design"
-                title="Poor UX research insights undermine designers"
-                text="How we overcame challenges and adjusted efforts to successfully complete the project despite initial research flaws."
+                title="The backoffice schools actually adopt"
+                text="Onboarding a school went from entering 1,200 pupils by hand to a CSV import — a redesign that became an adoption lever."
               />
             </div>
           </div>

@@ -15,7 +15,7 @@ const AnimatedUnderline: FC<AnimatedUnderlineProps> = ({
   return (
     <motion.div className={cn('group relative', className)}>
       {children}
-      <motion.div className="absolute -bottom-2 left-0 -mt-0.5 h-0.5 w-full origin-left -translate-y-0.5 scale-x-0 transform bg-black transition-transform duration-500 group-hover:scale-x-100" />
+      <motion.div className="absolute -bottom-2 left-0 -mt-0.5 h-0.5 w-full origin-left -translate-y-0.5 scale-x-0 transform rounded-full bg-tealDeep transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none dark:bg-tealBright" />
     </motion.div>
   );
 };
